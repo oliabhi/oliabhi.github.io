@@ -339,12 +339,12 @@ nav{padding-left:max(clamp(20px,4vw,44px),env(safe-area-inset-left));padding-rig
 <p class="one serif">Ask your data<br><em>anything.</em></p>
 <p class="cap" style="margin-top:28px">I build GenAI tools that put answers in people’s hands without a ticket to engineering.</p>
 <div class="tabs" role="tablist" aria-label="Tools">
-<button class="tab" role="tab" type="button" aria-selected="true"><b>01</b><span>Warehouse</span><em>Plain-English access to the data warehouse</em></button>
+<button class="tab" role="tab" type="button" aria-selected="true"><b>01</b><span>DataForge</span><em>Governed Airflow pipelines from a YAML file</em></button>
 <button class="tab" role="tab" type="button" aria-selected="false"><b>02</b><span>DataSentinel</span><em>Answers data quality questions with AI</em></button>
 <button class="tab" role="tab" type="button" aria-selected="false"><b>03</b><span>AtlasAI</span><em>Reads repos, maps lineage, speeds up onboarding</em></button>
 </div>
 <p class="td"></p>
-<div class="term"><div class="tb" id="tn">warehouse · illustrative</div><div class="tl"><span class="pr">›</span> <span id="ty"></span><span class="cur"></span></div><div class="ans" id="an"></div></div>
+<div class="term"><div class="tb" id="tn">DataForge · illustrative</div><div class="tl"><span class="pr">›</span> <span id="ty"></span><span class="cur"></span></div><div class="ans" id="an"></div></div>
 </section>
 
 <section class="scr rv" data-l="Engage">
@@ -378,10 +378,10 @@ $('.q,.op').forEach(function(e){e.addEventListener('click',function(){e.classLis
 if(matchMedia('(pointer:fine)').matches){document.body.classList.add('pf');var cd=$('.cd')[0],cr=$('.cr')[0],x=0,y=0,rx=0,ry=0;addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY;cd.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'});(function l(){rx+=(x-rx)*.16;ry+=(y-ry)*.16;cr.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';requestAnimationFrame(l)})();document.addEventListener('pointerover',function(e){cr.classList.toggle('h',!!(e.target.closest&&e.target.closest('a,button,.q,.op,.fx span,.dots li,.edu span')))})}
 $('.cta').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+(e.clientX-r.left-r.width/2)*.25+'px,'+(e.clientY-r.top-r.height/2)*.35+'px)'});b.addEventListener('pointerleave',function(){b.style.transform=''})});
 var T=[
-{n:'warehouse',d:'A GenAI web app I built on the data warehouse. Teams ask in plain English and get answers from internal data.',q:[
-{p:'Which datasets missed their SLA this week?',a:[['ok','Query generated, tables joined'],['wr','A few datasets ran late overnight'],['ok','Answer ready in plain English']]},
-{p:'Show daily active users by region.',a:[['ok','Metric resolved from the clickstream model'],['ok','Grouped by region, last 30 days'],['ok','Chart-ready result returned']]},
-{p:'Which pipelines failed overnight?',a:[['bad','Failures found and ranked by impact'],['ok','Upstream dependency identified'],['ok','Retry suggestion attached']]}]},
+{n:'DataForge',d:'Builds governed data pipelines on Apache Airflow. Describe a pipeline in YAML, pick steps from a catalog of 28 templates, and DataForge generates the DAG with audit, lineage and data quality checks built in.',q:[
+{p:'dataforge validate pipeline.yaml',a:[['ok','Steps resolved from the template catalog'],['ok','Custom SQL limited to one unique step'],['ok','Pipeline definition is valid']]},
+{p:'dataforge run pipeline.yaml --engine duckdb',a:[['ok','Incremental extract and merge/upsert completed'],['wr','Null check flagged one column'],['ok','Audit and lineage recorded']]},
+{p:'dataforge test pipeline.yaml --seed 42',a:[['ok','Scenario data generated, deterministic for the seed'],['ok','All scenario tests passed'],['ok','Test evidence appended, SIT document ready']]}]},
 {n:'DataSentinel',d:'An AI-powered data quality tool that answers your questions on completeness, freshness, drift and root cause.',q:[
 {p:'Why did null rates spike in loan_applications?',a:[['bad','Null spike detected on one column'],['wr','Source feed changed upstream'],['ok','Root cause and owner identified']]},
 {p:'Which tables failed freshness checks today?',a:[['ok','Completeness checks passed'],['bad','Freshness failed on late tables'],['ok','Alert routed to table owners']]},
