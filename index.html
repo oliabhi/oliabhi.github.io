@@ -112,7 +112,7 @@ body.pf .cd,body.pf .cr{opacity:1}
 .op h3{margin:0;font-size:22px;letter-spacing:-.02em;font-weight:600}
 .op .c{color:var(--mut);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:4px 0 10px}
 .op p{margin:0;color:var(--mut);font-size:15px}
-.op .mt{font-size:46px;line-height:1;color:var(--fg);opacity:.22;text-align:right;transition:opacity var(--dur-med) var(--ease);letter-spacing:-.03em;min-width:120px}
+.op .mt{font-size:46px;line-height:1;color:var(--fg);opacity:.7;text-align:right;transition:opacity var(--dur-med) var(--ease);letter-spacing:-.03em;min-width:120px}
 .op .mt small{display:block;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:8px}
 .xp{display:grid;grid-template-rows:0fr;transition:grid-template-rows var(--dur-med) var(--ease)}
 .xp>div{overflow:hidden}
@@ -135,19 +135,14 @@ body.pf .cd,body.pf .cr{opacity:1}
 .ans.s{opacity:1;transform:none}
 .cp{background:none;border:0;color:var(--mut);font:inherit;letter-spacing:.2em;text-transform:uppercase;font-size:10px;cursor:pointer;margin-left:10px;padding:2px 0;border-bottom:1px solid var(--line);transition:all var(--dur-fast) var(--ease)}
 .cp:hover{color:var(--gold);border-color:var(--gold)}
-.edu span{display:inline-block;border:1px solid var(--line);padding:6px 14px;margin:4px;transition:all var(--dur-fast) var(--ease)}
-.edu span:hover{border-color:var(--gold);color:var(--gold)}
+.edu>span{display:inline-block;border:1px solid var(--line);padding:6px 14px;margin:4px;transition:all var(--dur-fast) var(--ease)}
+.edu>span:hover{border-color:var(--gold);color:var(--gold)}
 @media (max-width:700px){.op{grid-template-columns:1fr;gap:6px}.op .mt{text-align:left;opacity:1;font-size:34px}.xp{grid-template-rows:1fr}.xp ul{opacity:1}.dots span{display:none}.cnt{display:none}}
 @media (pointer:coarse){.cd,.cr{display:none}}
 .ops{max-width:900px;margin:0 auto;width:100%;text-align:left}
 .ops h2{font-weight:400;font-size:clamp(34px,6vw,72px);letter-spacing:-.03em;margin:0 0 50px;text-align:center}
 body{transition:background var(--dur-med) var(--ease),color var(--dur-med) var(--ease)}
 nav .nr{display:flex;align-items:center;gap:22px}
-.tg{display:flex;gap:4px;padding:3px;border:1px solid rgba(233,228,216,.3);border-radius:99px}
-.tg button{width:26px;height:26px;border-radius:50%;border:1px solid transparent;background:none;color:inherit;display:grid;place-items:center;cursor:pointer;opacity:.45;transition:all var(--dur-fast) var(--ease);padding:0}
-.tg button:hover{opacity:1}
-.tg button[aria-pressed="true"]{opacity:1;border-color:currentColor;background:rgba(233,228,216,.12)}
-.tg button:focus-visible{outline:1px solid currentColor;outline-offset:2px}
 .scr{transition:background var(--dur-med) var(--ease)}
 
 .mode{position:fixed;right:clamp(14px,2.4vw,30px);bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:45;display:flex;align-items:center;gap:12px;padding:6px 7px 6px 16px;border:1px solid var(--gold);border-radius:99px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--fg);font:inherit;cursor:pointer;transition:transform var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
@@ -232,9 +227,9 @@ nav{padding-left:max(clamp(20px,4vw,44px),env(safe-area-inset-left));padding-rig
 :root[data-theme="light"] .ch span{background:#fff;border-color:#e5e5ea}
 :root[data-theme="light"] .fx span{border-color:#c7c7cc;color:#424245;background:#fff}
 :root[data-theme="light"] .op.on,:root[data-theme="light"] .op:focus-visible{background:linear-gradient(90deg,rgba(0,113,227,.07),transparent 72%)}
-:root[data-theme="light"] .op .mt{opacity:.3}
+:root[data-theme="light"] .op .mt{opacity:.75}
 :root[data-theme="light"] .cta{background:#0071e3;color:#fff;border-color:#0071e3;border-radius:99px}
-:root[data-theme="light"] .edu span{background:#fff;border-color:#d2d2d7;border-radius:99px}
+:root[data-theme="light"] .edu>span{background:#fff;border-color:#d2d2d7;border-radius:99px}
 :root[data-theme="light"] .cr{border-color:rgba(0,113,227,.7)}
 :root[data-theme="light"] .cr.h{background:rgba(0,113,227,.08)}
 :root[data-theme="light"] .mode{box-shadow:0 6px 24px -10px rgba(0,0,0,.25)}
@@ -262,9 +257,9 @@ nav{padding-left:max(clamp(20px,4vw,44px),env(safe-area-inset-left));padding-rig
 :root:not([data-theme="dark"]) .ch span{background:#fff;border-color:#e5e5ea}
 :root:not([data-theme="dark"]) .fx span{border-color:#c7c7cc;color:#424245;background:#fff}
 :root:not([data-theme="dark"]) .op.on,:root:not([data-theme="dark"]) .op:focus-visible{background:linear-gradient(90deg,rgba(0,113,227,.07),transparent 72%)}
-:root:not([data-theme="dark"]) .op .mt{opacity:.3}
+:root:not([data-theme="dark"]) .op .mt{opacity:.75}
 :root:not([data-theme="dark"]) .cta{background:#0071e3;color:#fff;border-color:#0071e3;border-radius:99px}
-:root:not([data-theme="dark"]) .edu span{background:#fff;border-color:#d2d2d7;border-radius:99px}
+:root:not([data-theme="dark"]) .edu>span{background:#fff;border-color:#d2d2d7;border-radius:99px}
 :root:not([data-theme="dark"]) .cr{border-color:rgba(0,113,227,.7)}
 :root:not([data-theme="dark"]) .cr.h{background:rgba(0,113,227,.08)}
 :root:not([data-theme="dark"]) .mode{box-shadow:0 6px 24px -10px rgba(0,0,0,.25)}
@@ -277,6 +272,14 @@ nav{padding-left:max(clamp(20px,4vw,44px),env(safe-area-inset-left));padding-rig
 :root:not([data-theme="dark"]) .cta:hover{background:#0077ed;border-color:#0077ed;color:#fff}
 }}
 .ctn{margin-top:18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.nb{white-space:nowrap}
+.op .y,.op .mt,.q h3{font-optical-sizing:none;font-variation-settings:"opsz" 11}
+.mode{top:calc(env(safe-area-inset-top,0px) + 12px);bottom:auto}
+nav .nr{margin-right:156px}
+.term{margin-top:26px}
+.al{padding-left:1.8em;text-indent:-1.8em}.al i{text-indent:0}
+@media (max-width:1180px){.rail{display:none}}
+@media (max-width:700px){nav .nr{margin-right:88px}footer{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))}.cta{padding-left:20px;padding-right:20px;letter-spacing:.24em}.dos .hint{margin-bottom:36px}}
 </style>
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
@@ -337,24 +340,24 @@ nav{padding-left:max(clamp(20px,4vw,44px),env(safe-area-inset-left));padding-rig
 <section class="scr rv" data-l="Ask">
 <div class="k">One more thing</div>
 <p class="one serif">Ask your data<br><em>anything.</em></p>
-<p class="cap" style="margin-top:28px">I build GenAI tools that put answers in people’s hands without a ticket to engineering.</p>
+<p class="cap" style="margin-top:28px">I build tools that put pipelines and answers in people’s hands without a ticket to engineering.</p>
 <div class="tabs" role="tablist" aria-label="Tools">
-<button class="tab" role="tab" type="button" aria-selected="true"><b>01</b><span>DataForge</span><em>Governed Airflow pipelines from a YAML file</em></button>
+<button class="tab" role="tab" type="button" aria-selected="true"><b>01</b><span>DagForge</span><em>Builds scalable Airflow DAGs from a YAML file</em></button>
 <button class="tab" role="tab" type="button" aria-selected="false"><b>02</b><span>DataSentinel</span><em>Answers data quality questions with AI</em></button>
 <button class="tab" role="tab" type="button" aria-selected="false"><b>03</b><span>AtlasAI</span><em>Reads repos, maps lineage, speeds up onboarding</em></button>
 </div>
 <p class="td"></p>
-<div class="term"><div class="tb" id="tn">DataForge · illustrative</div><div class="tl"><span class="pr">›</span> <span id="ty"></span><span class="cur"></span></div><div class="ans" id="an"></div></div>
+<div class="term"><div class="tb" id="tn">DagForge · illustrative</div><div class="tl"><span class="pr">›</span> <span id="ty"></span><span class="cur"></span></div><div class="ans" id="an"></div></div>
 </section>
 
 <section class="scr rv" data-l="Engage">
 <div class="k">Engagements</div>
 <p class="one serif">By introduction<br><em>only.</em></p>
 <p class="cap" style="margin-top:28px">I take on one engagement at a time. If you are scaling a data platform on Hadoop, Spark or GCP, introduce yourself.</p>
-<a class="cta" href="https://linkedin.com/in/oliabhi" target="_blank" rel="noopener">Request an introduction ↗</a>
+<a class="cta" href="https://linkedin.com/in/oliabhi" target="_blank" rel="noopener">Request an introduction ↗</a>
 <div class="ctn">Opens LinkedIn · tell me what you’re building</div>
 <div class="ct"><a href="mailto:oliabhi2016@gmail.com">oliabhi2016@gmail.com</a><button class="cp" type="button">Copy</button> · </div>
-<div class="edu"><span>PG Diploma, Big Data Analytics · C-DAC ACTS · 2021</span><span>B.Tech, Computer Science · NIET · 2019</span></div>
+<div class="edu"><span>PG Diploma, Big Data Analytics · <span class="nb">C-DAC</span> ACTS · 2021</span><span>B.Tech, Computer Science · NIET · 2019</span></div>
 </section>
 
 <footer><span>Licensed to build · Greater Noida</span><span><a href="https://linkedin.com/in/oliabhi" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/oliabhi" target="_blank" rel="noopener">GitHub</a></span><span>© 2026 Abhishek Oli</span></footer>
@@ -375,13 +378,13 @@ var dc=$('#dec')[0],tx=dc.dataset.t,ch='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/%'
 setTimeout(function run(){var o='';for(var i=0;i<tx.length;i++)o+=(tx[i]===' '||i<n)?tx[i]:ch[Math.random()*ch.length|0];dc.textContent=o;n+=.5;if(n<=tx.length+1)setTimeout(run,45);else dc.textContent=tx},900);
 $('.num,.first,.q').forEach(function(e){e.addEventListener('pointermove',function(v){var r=e.getBoundingClientRect();e.style.setProperty('--mx',(v.clientX-r.left)+'px');e.style.setProperty('--my',(v.clientY-r.top)+'px')})});
 $('.q,.op').forEach(function(e){e.addEventListener('click',function(){e.classList.toggle('on')})});
-if(matchMedia('(pointer:fine)').matches){document.body.classList.add('pf');var cd=$('.cd')[0],cr=$('.cr')[0],x=0,y=0,rx=0,ry=0;addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY;cd.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'});(function l(){rx+=(x-rx)*.16;ry+=(y-ry)*.16;cr.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';requestAnimationFrame(l)})();document.addEventListener('pointerover',function(e){cr.classList.toggle('h',!!(e.target.closest&&e.target.closest('a,button,.q,.op,.fx span,.dots li,.edu span')))})}
+if(matchMedia('(pointer:fine)').matches){var cd=$('.cd')[0],cr=$('.cr')[0],x=0,y=0,rx=0,ry=0;addEventListener('pointermove',function(e){x=e.clientX;y=e.clientY;if(!document.body.classList.contains('pf')){rx=x;ry=y;document.body.classList.add('pf')}cd.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'});(function l(){rx+=(x-rx)*.16;ry+=(y-ry)*.16;cr.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';requestAnimationFrame(l)})();document.addEventListener('pointerover',function(e){cr.classList.toggle('h',!!(e.target.closest&&e.target.closest('a,button,.q,.op,.fx span,.dots li,.edu span')))})}
 $('.cta').forEach(function(b){b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+(e.clientX-r.left-r.width/2)*.25+'px,'+(e.clientY-r.top-r.height/2)*.35+'px)'});b.addEventListener('pointerleave',function(){b.style.transform=''})});
 var T=[
-{n:'DataForge',d:'Builds governed data pipelines on Apache Airflow. Describe a pipeline in YAML, pick steps from a catalog of 28 templates, and DataForge generates the DAG with audit, lineage and data quality checks built in.',q:[
-{p:'dataforge validate pipeline.yaml',a:[['ok','Steps resolved from the template catalog'],['ok','Custom SQL limited to one unique step'],['ok','Pipeline definition is valid']]},
-{p:'dataforge run pipeline.yaml --engine duckdb',a:[['ok','Incremental extract and merge/upsert completed'],['wr','Null check flagged one column'],['ok','Audit and lineage recorded']]},
-{p:'dataforge test pipeline.yaml --seed 42',a:[['ok','Scenario data generated, deterministic for the seed'],['ok','All scenario tests passed'],['ok','Test evidence appended, SIT document ready']]}]},
+{n:'DagForge',d:'Builds scalable DAGs for Apache Airflow. Describe a pipeline in YAML, pick steps from a catalog of 30 templates, and DagForge generates the DAG and tests it, with audit, lineage and data quality checks built in.',q:[
+{p:'dagforge validate account_transaction',a:[['ok','Steps resolved from the template catalog'],['ok','Custom SQL limited to one unique step'],['ok','Pipeline definition is valid']]},
+{p:'dagforge run account_transaction',a:[['ok','Incremental extract and merge/upsert completed'],['wr','Null check flagged one column'],['ok','Audit and lineage recorded']]},
+{p:'dagforge test account_transaction',a:[['ok','Scenario data generated, deterministic for the seed'],['ok','All scenario tests passed'],['ok','Test evidence appended, SIT document ready']]}]},
 {n:'DataSentinel',d:'An AI-powered data quality tool that answers your questions on completeness, freshness, drift and root cause.',q:[
 {p:'Why did null rates spike in loan_applications?',a:[['bad','Null spike detected on one column'],['wr','Source feed changed upstream'],['ok','Root cause and owner identified']]},
 {p:'Which tables failed freshness checks today?',a:[['ok','Completeness checks passed'],['bad','Freshness failed on late tables'],['ok','Alert routed to table owners']]},
