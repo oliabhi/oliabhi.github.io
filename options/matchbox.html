@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Matchbox portfolio</title>
+<meta name="claude:search" content="A personal portfolio as a collection of vintage Indian matchbox labels. Each skill or project is an illustrated label; the visitor strikes a match to light the page and slides boxes open to read what is inside. Saturated red, yellow and teal print style with sunbursts.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Yatra+One&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#d4202a;--yel:#ffc61a;--teal:#00797a;--ink:#1c1230;--pink:#f7a6b4;--wh:#fff6dc}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--yel);color:var(--ink);font:17px/1.5 Mukta,"Noto Sans",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-family:"Rozha One",Georgia,serif;font-weight:400;line-height:1.05}a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.w{padding-inline:max(18px,calc(50vw - 610px))}svg{display:block}
+#hero{background:#241433;color:var(--wh);transition:background .7s,color .7s;padding-block:34px 0;overflow:hidden;position:relative}
+#hero.lit{background:var(--red)}
+#hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px 40px;align-items:center;min-height:min(640px,86vh)}
+h1{font-size:clamp(50px,8vw,104px)}#hero p{font-size:clamp(19px,2.2vw,25px);line-height:1.35;margin-top:16px;max-width:26ch}
+.btn{display:inline-flex;align-items:center;min-height:54px;border:0;background:var(--yel);color:var(--ink);font-weight:800;font-size:19px;padding:0 28px;border-radius:4px;margin-top:26px;text-decoration:none;box-shadow:0 5px 0 #0005}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #0005}
+#scene{width:100%;overflow:visible}#rays{opacity:0;transition:opacity .6s;transform-origin:330px 150px}.lit #rays{opacity:1;animation:sp 90s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+#match{transition:transform .5s cubic-bezier(.3,1.3,.5,1);transform:translate(150px,170px) rotate(28deg);transform-origin:330px 300px}.lit #match{transform:none}
+#flame{opacity:0;transform:scale(.1);transform-origin:330px 170px;transition:.35s .3s}.lit #flame{opacity:1;transform:none}.lit #flame g{animation:fl .5s ease-in-out infinite alternate;transform-origin:330px 170px}@keyframes fl{from{transform:scale(1,.95) skewX(-2deg)}to{transform:scale(.96,1.05) skewX(3deg)}}
+.frz{height:26px;background:repeating-linear-gradient(90deg,var(--teal) 0 26px,var(--wh) 26px 39px,var(--red) 39px 65px,var(--wh) 65px 78px)}
+.sec{padding-block:clamp(36px,5vw,68px)}h2{font-size:clamp(34px,5vw,56px)}.sec>p{max-width:56ch;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:30px 26px;margin-top:28px}
+.big{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.box{position:relative;padding:0;border:0;background:none;text-align:left;aspect-ratio:4/5;display:block;width:100%;overflow:hidden;border-radius:5px;box-shadow:0 8px 0 #0003}
+.tray{position:absolute;inset:0;background:#e9cfa0;border:10px solid #c9a56a;padding:20px 18px 14px;display:flex;flex-direction:column;visibility:hidden;transition:visibility 0s .5s}
+.tray::before{content:"";height:64px;flex:none;margin:-4px 0 12px;background:radial-gradient(ellipse 5px 8px at 8px 9px,var(--c) 98%,#0000) 0 0/16px 100% repeat-x,linear-gradient(90deg,#0000 5px,#f3e2bd 5px 11px,#0000 11px) 0 12px/16px 100% repeat-x,#a98348}
+.tray b{font:400 40px/1 "Rozha One",serif}.tray i{font-style:normal;font-weight:800;line-height:1.25}.tray span{margin-top:9px;line-height:1.4;font-size:16px}
+.lab{position:absolute;inset:0;transition:transform .5s cubic-bezier(.6,0,.2,1)}.lab svg{width:100%;height:100%}
+.box[aria-expanded=true] .lab{transform:translateY(-86%)}.box[aria-expanded=true] .tray{visibility:visible;transition-delay:0s;padding-top:15%}
+.box:hover .lab{transform:translateY(-5%)}.box[aria-expanded=true]:hover .lab{transform:translateY(-86%)}
+#rec{background:var(--teal);color:#fff}
+.role{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr) 190px;gap:8px 34px;padding:24px 0;border-top:3px solid #ffffff55;align-items:start}.role:first-of-type{margin-top:26px}
+.role h3{font-size:30px}.role .n{font:400 48px/1 "Rozha One",serif;color:var(--yel)}.role ul{padding-left:20px}.stick{height:22px;margin-top:12px}
+footer{background:var(--red);color:#fff}footer .c{display:flex;flex-wrap:wrap;gap:6px 30px;margin-top:20px;font-weight:800;font-size:20px}footer .e{margin-top:20px}
+.strike{height:44px;background:radial-gradient(#4a2b2b 1.6px,#0000 2px) 0 0/7px 7px,#2a1416}
+#hero .w>div{position:relative;z-index:1}
+@media(max-width:800px){#hero .w{grid-template-columns:minmax(0,1fr);min-height:0}#scene{max-height:52vh}.role{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){#labels .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}#labels .grid{grid-auto-flow:dense}#labels .box[aria-expanded=true]{grid-column:1/-1;aspect-ratio:auto;height:330px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header id="hero" class="lit"><div class="w"><div><h1>Abhishek Oli</h1><p>Lead data engineer. I move 2TB+ a day and keep it 99.9% reliable.</p><button class="btn" id="st" aria-pressed="true">Blow it out</button></div>
+<svg id="scene" viewBox="0 0 660 600" role="img" aria-label="A lit match standing over an open matchbox"><g id="rays"></g>
+<g id="match"><path d="M320 190h20v330h-20z" fill="#f0d59b"/><path d="M333 190h7v330h-7z" fill="#c79a55"/><ellipse cx="330" cy="180" rx="19" ry="28" fill="#5a1a1d"/><ellipse cx="324" cy="172" rx="6" ry="11" fill="#a04040"/>
+<g id="flame"><g><path d="M330 10C352 70 398 98 392 160c-4 42-34 60-62 60s-58-18-62-60C264 112 318 88 330 10Z" fill="#ffc61a"/><path d="M330 74c14 36 38 56 34 92-3 28-20 40-34 40s-31-12-34-40c-3-36 26-54 34-92Z" fill="#ff7a1a"/><path d="M330 128c8 18 18 28 16 46-2 16-9 22-16 22s-14-6-16-22c-2-18 11-28 16-46Z" fill="#fff6dc"/></g></g></g>
+<g><path d="M96 440h468l34 60H62Z" fill="#a98348"/><path id="heads" fill="#d4202a"/><path d="M62 500h536v100H62Z" fill="#00797a"/><path d="M62 500h536v12H62Z" fill="#004e55"/><path d="M84 526h492v74H84Z" fill="none" stroke="#fff6dc" stroke-width="4"/><text x="330" y="580" text-anchor="middle" font-family="Yatra One,serif" font-size="44" fill="#fff6dc">Safety pipelines</text></g></svg></div></header>
+<div class="frz"></div>
+<main><section class="sec w"><h2>Three boxes of my own</h2><p>Slide one open to see what is inside.</p><div class="grid big" id="tools"></div></section>
+<div class="frz"></div>
+<section class="sec w" id="labels" style="background:var(--pink)"><h2>The collection</h2><div class="grid" id="skills"></div></section>
+<section class="sec w" id="rec"><h2>Five matches, one still burning</h2><div id="roles"></div></section></main>
+<div class="strike"></div>
+<footer class="sec w"><h2>Strike up a conversation</h2><p>If you are scaling a data platform on Hadoop, Spark or GCP, write to me.</p><div class="c"><a href="mailto:oliabhi2016@gmail.com">oliabhi2016@gmail.com</a><a href="https://linkedin.com/in/oliabhi" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/oliabhi" target="_blank" rel="noopener">GitHub</a></div><p class="e" id="edu"></p></footer>
+<script src="data.js"></script><script>
+{
+const $=i=>document.getElementById(i),R='#d4202a',Y='#ffc61a',T='#00797a',K='#1c1230',W='#fff6dc',P='#f7a6b4',O='#ff7a1a';
+const rays=(x,y,r,n,c)=>Array.from({length:n},(_,i)=>{const a=i*2*Math.PI/n,b=a+Math.PI/n;return`<path fill="${c}" d="M${x} ${y}L${x+r*Math.cos(a)} ${y+r*Math.sin(a)}L${x+r*Math.cos(b)} ${y+r*Math.sin(b)}Z"/>`}).join('');
+$('rays').innerHTML=rays(330,150,1100,28,'#e8443a');
+$('heads').setAttribute('d',Array.from({length:19},(_,i)=>`M${104+i*24} 470a9 15 0 0 1 18 0v22h-18Z`).join(''));
+// each picture is drawn in a 200 x 170 field
+const A={
+ dagforge:`<path d="M46 98h112c-2 20-26 24-38 28l6 24h22v14H58v-14h22l6-24c-16-2-38-8-40-28Z" fill="${K}"/><path d="M46 98h112l-2 9H48Z" fill="#6a5a86"/><path d="M104 8c10 26 34 34 30 60-3 16-16 24-30 24S77 84 74 68C71 48 98 40 104 8Z" fill="${Y}"/><path d="M104 44c6 14 14 20 12 32-2 10-7 13-12 13s-11-3-12-13c-1-12 9-18 12-32Z" fill="${R}"/>`,
+ datasentinel:`<path d="M8 85Q100-10 192 85Q100 180 8 85Z" fill="${W}" stroke="${K}" stroke-width="7"/><circle cx="100" cy="85" r="42" fill="${R}"/><circle cx="100" cy="85" r="20" fill="${K}"/><circle cx="113" cy="70" r="8" fill="${W}"/><path d="M38 30 24 10M70 14 64-6M130 14l6-20M162 30l14-20" stroke="${K}" stroke-width="7" stroke-linecap="round"/>`,
+ atlasai:`<path d="M66 164h68l-12-22H78Z" fill="${K}"/><path d="M150 22a78 78 0 0 1-92 118" fill="none" stroke="${K}" stroke-width="8"/><circle cx="98" cy="74" r="62" fill="${T}"/><path d="M60 40c20-16 36-4 30 10s-20 8-18 24-22 10-26-6 4-20 14-28ZM112 62c18-8 34 0 36 14s-18 34-28 42-12-14-10-24-10-26 2-32Z" fill="${Y}"/><path d="M98 12a62 62 0 0 1 0 124" fill="#0003"/>`,
+ spark:`<path d="M116 0 44 96h44L74 170l84-104h-48Z" fill="${Y}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`,
+ hadoop:`<path d="M58 60c18-34 92-36 112 6 10 20 8 60 8 98h-32v-38h-34v38H80v-44c-10 0-14-4-18-10-4 22-2 40-20 44-14 2-22-8-20-18l12 0c0 6 8 6 10-2 4-16-2-56 14-74Z" fill="${K}"/><path d="M92 46c26-6 38 12 32 34s-26 20-32 6-10-30 0-40Z" fill="${P}"/><circle cx="68" cy="72" r="5" fill="${W}"/><path d="M58 98c-6 14-14 16-24 14 10-2 12-10 14-18Z" fill="${W}"/><path d="M88 34q34-22 72 4l-4 16q-30-18-62-6Z" fill="${Y}"/>`,
+ bigquery:`<circle cx="84" cy="70" r="52" fill="${W}" stroke="${K}" stroke-width="13"/><path d="m124 110 46 46" stroke="${K}" stroke-width="22" stroke-linecap="round"/><path d="M58 72h14v22H58ZM78 54h14v40H78ZM98 40h14v54H98Z" fill="${R}"/>`,
+ stream:`<path d="M10 60q22-30 45 0t45 0 45 0 45 0" fill="none" stroke="${W}" stroke-width="13"/><path d="M10 122q22-30 45 0t45 0 45 0 45 0" fill="none" stroke="${W}" stroke-width="13"/><path d="M48 92q46-42 92-2l28-24v54l-28-24q-46 36-92-4Z" fill="${O}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><circle cx="72" cy="86" r="5" fill="${K}"/>`,
+ dataplex:`<path d="M66 78V48a34 34 0 0 1 68 0v30" fill="none" stroke="${K}" stroke-width="15"/><path d="M44 74h112v88H44Z" fill="${Y}"/><path d="M130 74h26v88h-26Z" fill="${O}"/><path d="M100 98a13 13 0 0 1 8 23l5 25H87l5-25a13 13 0 0 1 8-23Z" fill="${K}"/>`,
+ airflow:`<path d="M96 80h9v90h-9Z" fill="${K}"/>${[R,Y,W,T].map((c,i)=>`<path transform="rotate(${i*90} 100 78)" d="M100 78V8q56 6 52 46Z" fill="${c}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`).join('')}<circle cx="100" cy="78" r="9" fill="${K}"/>`,
+ genai:`<path d="M54 160q0-78 40-104 14-34 44-30 24 4 24 28l20 12-22 8c2 52-26 72-54 74l-14 22H70l8-24Z" fill="#1f9d55"/><path d="M84 90q34 6 34 52-34 2-44-14Z" fill="${Y}"/><circle cx="142" cy="48" r="7" fill="${W}"/><circle cx="143" cy="48" r="3.5" fill="${K}"/><path d="M160 46q26 2 22 28-12-4-22-10Z" fill="${R}"/><path d="M20 164h160" stroke="${K}" stroke-width="9" stroke-linecap="round"/>`,
+ team:[[44,R],[82,Y],[120,W],[158,O]].map(([x,c],i)=>`<path d="M${x-6} ${46-i%2*14}h12v124h-12Z" fill="${K}"/><ellipse cx="${x}" cy="${36-i%2*14}" rx="14" ry="21" fill="${c}" stroke="${K}" stroke-width="5"/>`).join('')};
+const pal=[[R,'#ec5a3c',Y],[T,'#12999a',W],[Y,'#ffdb66',R],['#ff7a1a','#ff9a45',K],['#3a2a8c','#5646b0',Y]];
+const label=(id,name,sub,k)=>{const[b,s,f]=pal[k%5],ds=f===K||b===Y?K:W,lines=name.length>12&&name.includes(' ')?name.replace(/ (and|a) /,'|$1 ').split('|'):[name];
+ return`<svg viewBox="0 0 280 350" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${b}" d="M0 0h280v350H0Z"/><g>${rays(140,150,330,20,s)}</g><circle cx="140" cy="150" r="92" fill="${f===Y?'#ffdf7a':f===K?W:f===R?'#fff0b8':P}"/><g transform="translate(58 80) scale(.82)">${A[id]}</g><path fill="none" stroke="${ds}" stroke-width="4" d="M12 12h256v326H12Z"/><path fill="none" stroke="${ds}" stroke-width="1.5" d="M19 19h242v312H19Z"/><path fill="${K}" d="M12 252h256v86H12Z"/><text x="140" text-anchor="middle" font-family="Yatra One,Rozha One,serif" fill="${Y}" font-size="${lines.length>1?26:34}">${lines.map((l,i)=>`<tspan x="140" y="${(lines.length>1?280:292)+i*28}">${l}</tspan>`).join('')}</text>${lines.length>1?'':`<text x="140" y="320" text-anchor="middle" font-family="Mukta,sans-serif" font-weight="600" font-size="15" fill="${W}">${sub}</text>`}</svg>`};
+const box=(id,name,sub,k,n,u,t)=>`<button class="box" id="x-${id}" aria-expanded="false" aria-label="${name}. ${n} ${u}. ${t}"><span class="tray" style="--c:${k%5===0?T:R}"><b>${n}</b><i>${u}</i><span>${t}</span></span><span class="lab">${label(id,name,sub,k)}</span></button>`;
+$('tools').innerHTML=TOOLS.map((t,i)=>box(t.id,t.name,['Builds Airflow DAGs','Watches your tables','Reads your repos'][i],i,t.name,t.does,t.more)).join('');
+$('skills').innerHTML=SKILLS.map((s,i)=>box(s.id,s.name,{spark:'40% faster',bigquery:'30% cheaper',dataplex:'Governed',genai:'Ask your data'}[s.id]||'',i+3,s.n,s.unit,s.how)).join('');
+document.querySelectorAll('.box').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));
+$('roles').innerHTML=[...ROLES].reverse().map((r,i)=>`<article class="role"><div><h3>${r.co}</h3><p>${r.title}, ${r.year}</p><p>${r.client}</p><svg class="stick" viewBox="0 0 230 22" width="230" aria-hidden="true"><path d="M${i?20:26} 8h${i?205-i*22:200}v6H${i?20:26}Z" fill="#f0d59b"/>${i?`<path d="M4 7l30 1v6l-24 2Z" fill="${K}"/>`:`<path d="M2 11Q16-10 34 5q8 8-2 14Q14 26 2 11Z" fill="${Y}"/><path d="M12 11q8-9 18-2t-2 8q-10 2-16-6Z" fill="${O}"/>`}</svg></div><div><p style="font-weight:600">${r.does}</p><ul>${r.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div><div><p class="n">${r.n}</p><p>${r.unit}</p></div></article>`).join('');
+$('edu').textContent=EDU.join('. ')+'.';
+$('st').onclick=()=>{const l=$('hero').classList.toggle('lit');$('st').textContent=l?'Blow it out':'Strike the match';$('st').setAttribute('aria-pressed',l)};
+}
+</script></body></html>
