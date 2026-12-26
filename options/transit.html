@@ -42,7 +42,7 @@ footer{background:var(--orch);padding-block:44px 52px}footer p{max-width:60ch}fo
 <main><div class="w" id="lines" role="group" aria-label="Show one line"></div>
 <div class="w map"><svg id="m" role="group" aria-label="Career map. Each station is a job or a project."></svg><aside id="sign" aria-live="polite"></aside></div>
 <section class="board"><div class="w"><h2>Service performance</h2><div id="rows"></div></div></section>
-<section class="w tk"><h2>My own lines</h2><div class="tks" id="tks"></div></section></main>
+<section class="w tk"><h2>My own lines</h2><p style="margin:-10px 0 20px">DagForge, DataSentinel and AtlasAI are SaaS products I am developing.</p><div class="tks" id="tks"></div></section></main>
 <footer><div class="w"><h2>Change here for your data platform</h2><p>If you are scaling a platform on Hadoop, Spark or GCP, get in touch. Based in Greater Noida.</p>
 <div class="c"><a href="mailto:oliabhi2016@gmail.com">oliabhi2016@gmail.com</a><a href="https://linkedin.com/in/oliabhi" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/oliabhi" target="_blank" rel="noopener">GitHub</a></div><p id="edu" style="margin-top:20px"></p></div></footer>
 <script src="data.js"></script><script>
@@ -59,7 +59,7 @@ const S=[
  {id:'webbee',at:[0,1],on:['app'],s:'2019'},{id:'wipro',at:[1,2.1],on:['app','batch'],s:'ICICI Bank, 2019'},
  {id:'vuclip',at:[2,2.2],h:1,on:['batch','stream','orch'],s:'VIU OTT, 2021'},{id:'blackbuck',at:[3,2.3],h:1.6,on:['batch','stream','orch','ai'],s:'2022',up:1},
  {id:'incedo',b:1,at:[5,2.2],on:['batch'],s:'U.S. bank, 2024 to now'},{id:'dagforge',b:1,at:[5,1],on:['orch'],s:'Building now'},
- {id:'datasentinel',at:[4.2,3.9],on:['ai'],s:'Building now'},{id:'atlasai',b:1,at:[5,3.9],on:['ai'],s:'GenAI tool'}];
+ {id:'datasentinel',at:[4.2,3.9],on:['ai'],s:'Building now'},{id:'atlasai',b:1,at:[5,3.9],on:['ai'],s:'Building now'}];
 S.forEach(s=>{const r=ROLES.find(r=>r.id===s.id),t=TOOLS.find(t=>t.id===s.id);Object.assign(s,r?{name:r.co.replace(' Global','').replace(' Insights',''),full:r.co,r}:{name:t.name,full:t.name,t})});
 let line=null,cur='incedo',tall,paths=[];
 const css=v=>`var(${v})`,xy=([t,l])=>tall?[34+l*52,40+t*118+(t===5&&l===2.2?62:0)]:[70+t*150,l*112-40];
@@ -73,7 +73,7 @@ function draw(){tall=$('m').clientWidth<560;$('m').setAttribute('viewBox',tall?'
   return`<g class="st${cur===s.id?' on':''}${off?' off':''}" tabindex="0" role="button" aria-label="${s.name}, ${s.s}" data-s="${s.id}"><circle cx="${x}" cy="${y}" r="30" fill="#0000"/><rect x="${x-w/2}" y="${y-H/2}" width="${w}" height="${H}" rx="13"/><text x="${lx}" y="${ly}" text-anchor="${a}">${s.name}</text><text class="s" x="${lx}" y="${ly+20}" text-anchor="${a}">${s.s}</text></g>`}).join('');
  paths=[...document.querySelectorAll('.tr')].map((g,i)=>{const p=$('l-'+g.dataset.l);return{g,p,n:p.getTotalLength(),o:i*1.7}});place(0)}
 function place(t){paths.forEach(({g,p,n,o})=>{const k=((t/1000*55+o*90)%(2*n)),d=k<n?k:2*n-k,a=p.getPointAtLength(d),b=p.getPointAtLength(Math.min(n,d+1)),c=p.getPointAtLength(Math.max(0,d-1));g.setAttribute('transform',`translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y-c.y,b.x-c.x)*180/Math.PI})`)})}
-function sign(){const s=S.find(s=>s.id===cur),r=s.r;$('sign').innerHTML=`<div class="bars">${s.on.map(i=>`<i style="background:${css(L.find(l=>l.id===i).c)}"></i>`).join('')}</div><div class="in"><h2>${s.full}</h2>`+(r?`<p>${r.title}${r.client?', '+r.client:''}</p><p class="n">${r.n}</p><p class="u">${r.unit}</p><ul>${r.pts.map(p=>`<li>${p}</li>`).join('')}</ul>`:`<p style="margin-top:10px;font-weight:600">${s.t.does}</p><ul><li>${s.t.more}</li></ul>`)+`<div class="nx"><button data-d="-1">Previous stop</button><button data-d="1">Next stop</button></div></div>`}
+function sign(){const s=S.find(s=>s.id===cur),r=s.r;$('sign').innerHTML=`<div class="bars">${s.on.map(i=>`<i style="background:${css(L.find(l=>l.id===i).c)}"></i>`).join('')}</div><div class="in"><h2>${s.full}</h2>`+(r?`<p>${r.title}${r.client?', '+r.client:''}</p><p class="n">${r.n}</p><p class="u">${r.unit}</p><ul>${r.pts.map(p=>`<li>${p}</li>`).join('')}</ul>`:`<p>${SAAS}</p><p style="margin-top:10px;font-weight:600">${s.t.does}</p><ul><li>${s.t.more}</li></ul>`)+`<div class="nx"><button data-d="-1">Previous stop</button><button data-d="1">Next stop</button></div></div>`}
 const pick=id=>{cur=id;document.querySelectorAll('.st').forEach(g=>g.classList.toggle('on',g.dataset.s===id));sign()};
 $('sign').onclick=e=>{const d=e.target.dataset.d;if(d){const i=S.findIndex(s=>s.id===cur);pick(S[(i+ +d+S.length)%S.length].id);$('sign').querySelector(`[data-d="${d}"]`).focus()}};
 const hit=e=>{const g=e.target.closest('.st');if(g){pick(g.dataset.s);if(innerWidth<900)$('sign').scrollIntoView({behavior:still?'auto':'smooth',block:'nearest'})}};

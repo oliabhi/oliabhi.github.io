@@ -29,6 +29,7 @@ const TOOLS = [
   { id: 'atlasai', name: 'AtlasAI', does: 'Reads repos, maps lineage, speeds up onboarding.',
     more: 'It explains what a codebase does, establishes data lineage, and writes the access report a newly whitelisted user needs.' }
 ];
+const SAAS = 'SaaS I am developing';
 const SKILLS = [
   { id: 'spark', name: 'PySpark', n: '40%', unit: 'faster Spark workloads', how: 'Partitioning, parallelism, resource tuning and data-layout design across 15+ pipelines.', with: 'Spark, PySpark, Python, SQL' },
   { id: 'hadoop', name: 'Hadoop and Hive', n: '50+', unit: 'datasets on one platform', how: 'Architecture, delivery and production operations for a leading U.S. bank.', with: 'Hadoop, Hive, HDFS, data modeling' },

@@ -65,7 +65,7 @@ const DB={
  roles:ROLES.map(r=>({year:r.year,company:r.co+(r.client?' ('+r.client+')':''),title:r.title,metric:r.n+' '+r.unit,work:r.does})),
  details:ROLES.flatMap(r=>r.pts.map(p=>({year:r.year,company:r.co,did:p}))),
  skills:SKILLS.map(s=>({skill:s.name,result:s.n+' '+s.unit,how:s.how,stack:s.with})),
- tools:TOOLS.map(t=>({tool:t.name,does:t.does,detail:t.more})),
+ tools:TOOLS.map(t=>({tool:t.name,status:SAAS,does:t.does,detail:t.more})),
  education:EDU.map(e=>{const p=e.split(', ');return{year:+p[3],degree:p[0]+', '+p[1],school:p[2]}})};
 function run(src){
  const q=src.trim().replace(/;$/,'');
@@ -95,7 +95,7 @@ function show(q,anim){const s=document.createElement('section');s.className='sec
  try{const r=run(q);if(r.length){const k=Object.keys(r[0]);h+=`<table><thead><tr>${k.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${r.map((x,i)=>`<tr${anim?` class="pr" style="--i:${i*3+2}"`:''}>${k.map(c=>`<td data-l="${c}"${/^(metric|result|company|tool|skill|count)$/.test(c)&&String(x[c]).length<34?' class="big"':''}>${esc(x[c])}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
   h+=`<p class="cnt">${r.length} row${r.length===1?'':'s'}</p>`}catch(e){if(typeof e!=='string')throw e;h+=`<p class="err">ERROR ${esc(e)}</p>`}
  s.innerHTML=h;return s}
-['SELECT year, company, title, metric FROM roles ORDER BY year DESC','SELECT tool, does, detail FROM tools','SELECT skill, result, how FROM skills','SELECT year, company, did FROM details ORDER BY year DESC','SELECT * FROM education'].forEach((q,i)=>{if(i){const p=document.createElement('div');p.className='perf';$('out').append(p)}$('out').append(show(q))});
+['SELECT year, company, title, metric FROM roles ORDER BY year DESC','SELECT tool, status, does, detail FROM tools','SELECT skill, result, how FROM skills','SELECT year, company, did FROM details ORDER BY year DESC','SELECT * FROM education'].forEach((q,i)=>{if(i){const p=document.createElement('div');p.className='perf';$('out').append(p)}$('out').append(show(q))});
 const go=q=>{$('q').value=q;const s=show(q,true);$('tail').append(s);s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})};
 $('f').onsubmit=e=>{e.preventDefault();if($('q').value.trim())go($('q').value)};
 const P=["SHOW TABLES","SELECT * FROM tools WHERE tool = 'DagForge'","SELECT company, did FROM details WHERE did LIKE '%BigQuery%'","SELECT year, count(*) FROM roles GROUP BY year","DROP TABLE roles"];

@@ -28,7 +28,7 @@ footer{background:#ffcf87;color:#2a1720;padding:52px max(18px,calc(50vw - 600px)
 {
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('ride').insertAdjacentHTML('beforeend',ROLES.map(r=>`<section class="st"><div><h2>${r.co}</h2><p class="r">${r.title}, ${r.year}${r.client?'<br>'+r.client:''}</p></div><div><p class="l">${r.does}</p><ul>${r.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div><div><p class="n">${r.n}</p><p>${r.unit}</p></div></section>`).join('')
- +TOOLS.map(t=>`<section class="st wide"><div><h2>${t.name}</h2><p class="l">${t.does}</p></div><p>${t.more}</p></section>`).join('')
+ +TOOLS.map(t=>`<section class="st wide"><div><h2>${t.name}</h2><p class="r">${SAAS}</p><p class="l">${t.does}</p></div><p>${t.more}</p></section>`).join('')
  +`<section class="st wide"><div><h2>Out the door</h2><p class="l">Checked, labelled, on time.</p></div><p>Every load that leaves is fault-tolerant and safe to rerun, and a failure is flagged the moment it happens.</p></section>`);
 $('t').innerHTML=SKILLS.map(s=>`<article><h3>${s.name}</h3><p class="n">${s.n}</p><p>${s.unit}</p><p class="h">${s.how}</p></article>`).join('');$('edu').textContent=EDU.join('. ')+'.';
 
