@@ -58,8 +58,8 @@ const ROLES = [
     pts: ['Built 15+ Python/PySpark and SQL pipelines on Hive and HDFS', 'Made ETL fault-tolerant and idempotent, with retries and alerting', 'Lead 4+ engineers and analysts through design and code reviews'] }
 ];
 const TOOLS = [
-  { id: 'dagforge', name: 'DagForge', does: 'Builds scalable Airflow DAGs from a YAML file.',
-    more: 'Describe a pipeline in YAML and pick steps from a catalog of 30 templates. DagForge generates the DAG and tests it, with audit, lineage and data quality checks built in.' },
+  { id: 'dagrail', name: 'DagRail', does: 'Builds scalable Airflow DAGs from a YAML file.',
+    more: 'Describe a pipeline in YAML and pick steps from a catalog of 30 templates. DagRail generates the DAG and tests it, with audit, lineage and data quality checks built in.' },
   { id: 'datasentinel', name: 'DataSentinel', does: 'Answers data quality questions with AI.',
     more: 'It watches your tables for completeness, freshness and drift, finds the root cause, and shows what breaks downstream when one goes bad.' },
   { id: 'atlasai', name: 'AtlasAI', does: 'Reads repos, maps lineage, speeds up onboarding.',
@@ -119,7 +119,7 @@ const M=[
   B(x-7,84,14,h>>1,'#aab6c2');B(x-22,84+(h>>1),44,10,'#8693a0');B(x-22,84+(h>>1),44,3,'#c4ced8');if(d>.85)for(let i=0;i<8;i++)B(x-34+i*9+(T*50%4),112-(i*7%13),3,2,'#ffd23e');
   B(x+30,6,14,38,'#4a5460');for(let i=0;i<4;i++){const q=(T*.5+i/4)%1;c.globalAlpha=.5*(1-q);disc(x+37+q*22,10-q*8,4+q*7|0,'#6f7b88')}c.globalAlpha=1;
   // the DAG it builds
-  const n=[[-104,70],[-86,54],[-86,86],[-68,70]];[[0,1],[0,2],[1,3],[2,3]].forEach(([a,b])=>line(x+n[a][0],n[a][1],x+n[b][0],n[b][1],'#6fd07f',1));n.forEach(([a,b],i)=>{B(x+a-5,b-4,11,9,'#0d1013');B(x+a-4,b-3,9,7,(T*2|0)%5>i?'#6fd07f':'#3a434e')});sign('DAGFORGE',x-6,24,'#ffd23e')},
+  const n=[[-104,70],[-86,54],[-86,86],[-68,70]];[[0,1],[0,2],[1,3],[2,3]].forEach(([a,b])=>line(x+n[a][0],n[a][1],x+n[b][0],n[b][1],'#6fd07f',1));n.forEach(([a,b],i)=>{B(x+a-5,b-4,11,9,'#0d1013');B(x+a-4,b-3,9,7,(T*2|0)%5>i?'#6fd07f':'#3a434e')});sign('DAGRAIL',x-6,24,'#ffd23e')},
  x=>{legs(x-46,92,92,36);B(x-52,42,104,54,'#6f7b88');B(x-52,42,104,4,'#aab6c2');B(x-52,90,104,6,'#4a5460');disc(x,69,25,'#0d1013');disc(x,69,22,'#f3ead3');const q=Math.max(-9,Math.min(9,mx*9)),bl=(T%4.3)<.13;disc(x+q,71,13,'#d9382c');disc(x+q,72,6,'#14171c');B(x+q+3,65,4,4,'#fff');if(bl)B(x-23,46,46,48,'#59646f');else{c.globalAlpha=.3;B(x+q-4,84,9,42,'#ff4a3a');c.globalAlpha=1;B(x+q-1,80,3,46,'#ff4a3a')}B(x+30,34,8,8,(T*3|0)%2?'#ff4a3a':'#7a1e18');sign('DATASENTINEL',x,22,'#6fd07f',1)},
  x=>{B(x-84,44,168,72,'#8a5a2c');B(x-80,48,160,64,'#efdcae');const n=[[-66,62],[-66,96],[-30,78],[4,62],[4,96],[38,78],[66,78]],e=[[0,2],[1,2],[2,3],[2,4],[3,5],[4,5],[5,6]];const f=T*1.4%7;e.forEach(([a,b],i)=>{line(x+n[a][0],n[a][1],x+n[b][0],n[b][1],i<f?'#d9382c':'#b99c62',2)});n.forEach(([a,b],i)=>{B(x+a-8,b-6,17,13,'#14171c');B(x+a-6,b-4,13,9,['#4aa3ff','#4aa3ff','#f07a2a','#ffd23e','#ffd23e','#6fd07f','#d9382c'][i])});legs(x-76,116,152,12);sign('ATLASAI',x,26,'#f07a2a')},
  x=>{const d=day();B(x-46,36,400,92,mix('#1d2c4a','#ffb070',d));B(x-46,84,400,44,mix('#24365a','#ffe0a0',d));disc(x+98,86,20,'#fff3b0');B(x-46,106,400,22,'#8d4a4a');for(let i=0;i<14;i++)B(x-40+i*28,96+(i*7%9),18,24,'#6d3440');
